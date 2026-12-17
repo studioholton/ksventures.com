@@ -13,7 +13,9 @@ pie install -j"${PIE_MAKE_JOBS}" "phpredis/phpredis:${PHPREDIS_VERSION}"
 
 # Install the php extensions needed by the app
 echo "Installing core PHP extensions..."
-docker-php-ext-install zip \
+# mbstring is no longer bundled in the official PHP 8.6 images (needs oniguruma).
+docker-php-ext-install mbstring \
+                       zip \
                        pdo_mysql \
                        ldap \
                        gd
